@@ -79,9 +79,69 @@ Document:
 
 Explain the notebooks/, ontology/, results/, evidence/, and reports/ folders.
 
+
 ## 7. Reproduction Instructions
 
-To be completed with verified execution steps.
+### Prerequisites
+
+- Windows
+- Python 3.13
+- Jupyter Notebook or Visual Studio Code with Jupyter support
+- Protégé with SWRLTab and Drools
+
+### 1. Obtain the Original Resources
+
+Download the original OntoSecAI resources from:
+
+https://github.com/UbaidUllahResearch/OntologyDrivenAISecurity
+
+The original resources include:
+- `AISecurityKnowledgeBase.rdf`
+- `RiskAssessment.ipynb`
+- `VulnerabilityAssessment.ipynb`
+
+These files are credited to the original authors.
+
+### 2. Reproduce Ontology Reasoning
+
+1. Open `AISecurityKnowledgeBase.rdf` in Protégé.
+2. Navigate to SWRLTab.
+3. Click `OWL+SWRL -> Drools`.
+4. Execute the rules using `Run Drools`.
+5. Inspect the results in the `Inferred Axioms` tab.
+
+The controlled ontology experiment is available in:
+
+`ontology/experiments/TEST_ONTOSECAI.owx`
+
+Detailed experimental observations are documented in:
+
+`results/SWRL_Experiments.md`
+
+### 3. Reproduce Risk Assessment
+
+1. Open `notebooks/modified/RiskAssessmentModified.ipynb`.
+2. Select a Python kernel.
+3. Run the notebook cells.
+4. Examine the risk classification tests and comparison with Table 14 of the original article.
+
+### 4. Reproduce CVSS Assessment
+
+1. Open `notebooks/modified/VulnerabilityAssessmentModified.ipynb`.
+2. Select a Python kernel.
+3. Run the notebook cells.
+4. Examine the CVSS test vectors and corrected rounding behavior.
+
+The published scores from Table 15 are documented for comparison, but their original CVSS input vectors are unavailable.
+
+### 5. Review Results
+
+See:
+- `reports/Reproducibility_Report.md` for the complete reproduction analysis.
+- `results/SWRL_Experiments.md` for SWRL inference experiments.
+
+The original authors' implementation and the modified reproduction notebooks should be treated as separate versions.
+
 
 ## 8. Attribution
 
