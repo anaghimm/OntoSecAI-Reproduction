@@ -95,5 +95,5 @@ The original ontology, SWRL rules, and assessment notebooks are credited to thei
 
 ChatGPT Plus was used as a learning assistant during this project, particularly for planning reproducibility experiments and structuring documentation.
 
-The experiments were executed locally by the student. Reported results were checked against the observed outputs and the original scientific article.
+The experiments were executed locally by me. Reported results were checked against the observed outputs and the original scientific article.
 
