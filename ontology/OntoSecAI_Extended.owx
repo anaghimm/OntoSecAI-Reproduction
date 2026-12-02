@@ -511,6 +511,9 @@
         <Class IRI="http://www.semanticweb.org/ubaid/ontologies/2023/5/HES#UserInteraction(UI)"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#RetrievedDocument"/>
+    </Declaration>
+    <Declaration>
         <Class abbreviatedIRI="owl:Thing"/>
     </Declaration>
     <Declaration>
@@ -650,6 +653,9 @@
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#HasDevelopmentCompromise"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#RetrievesDocument"/>
     </Declaration>
     <Declaration>
         <NamedIndividual abbreviatedIRI="hes:AISystem"/>
@@ -1843,7 +1849,19 @@
         <NamedIndividual IRI="http://www.semanticweb.org/ubaid/ontologies/2023/5/HES#high.Impact*Low.Likelihood=Medium.Risk"/>
     </Declaration>
     <Declaration>
+        <NamedIndividual IRI="#ExternalDocument"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#InjectedPrompt"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#RAGAssistant"/>
+    </Declaration>
+    <Declaration>
         <NamedIndividual IRI="#TestLibrarySafe"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#UnrelatedAssistant"/>
     </Declaration>
     <Declaration>
         <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
@@ -2492,6 +2510,10 @@
     <SubClassOf>
         <Class IRI="http://www.semanticweb.org/ubaid/ontologies/2023/5/HES#UserInteraction(UI)"/>
         <Class IRI="http://www.semanticweb.org/ubaid/ontologies/2023/5/HES#CommonVulnerabilityScoringSystem(CVSS)"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#RetrievedDocument"/>
+        <Class abbreviatedIRI="hes:Data"/>
     </SubClassOf>
     <ClassAssertion>
         <Class abbreviatedIRI="hes:System"/>
@@ -4650,8 +4672,24 @@
         <NamedIndividual IRI="http://www.semanticweb.org/ubaid/ontologies/2023/5/HES#high.Impact*Low.Likelihood=Medium.Risk"/>
     </ClassAssertion>
     <ClassAssertion>
+        <Class IRI="#RetrievedDocument"/>
+        <NamedIndividual IRI="#ExternalDocument"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="hes:CraftedPrompts"/>
+        <NamedIndividual IRI="#InjectedPrompt"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="hes:System"/>
+        <NamedIndividual IRI="#RAGAssistant"/>
+    </ClassAssertion>
+    <ClassAssertion>
         <Class abbreviatedIRI="hes:Library"/>
         <NamedIndividual IRI="#TestLibrarySafe"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="hes:System"/>
+        <NamedIndividual IRI="#UnrelatedAssistant"/>
     </ClassAssertion>
     <ObjectPropertyAssertion>
         <Annotation>
@@ -7323,6 +7361,16 @@
         <NamedIndividual abbreviatedIRI="hes:Pytorch"/>
         <NamedIndividual abbreviatedIRI="hes:Compromise"/>
     </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty abbreviatedIRI="hes:Contains"/>
+        <NamedIndividual IRI="#ExternalDocument"/>
+        <NamedIndividual IRI="#InjectedPrompt"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#RetrievesDocument"/>
+        <NamedIndividual IRI="#RAGAssistant"/>
+        <NamedIndividual IRI="#ExternalDocument"/>
+    </ObjectPropertyAssertion>
     <SubObjectPropertyOf>
         <ObjectProperty abbreviatedIRI="hes:Allocates"/>
         <ObjectProperty abbreviatedIRI="hes:SWRLRuleProperties"/>
@@ -7523,6 +7571,10 @@
         <ObjectProperty IRI="#HasDevelopmentCompromise"/>
         <Class abbreviatedIRI="hes:Library"/>
     </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#RetrievesDocument"/>
+        <Class abbreviatedIRI="hes:System"/>
+    </ObjectPropertyDomain>
     <ObjectPropertyRange>
         <ObjectProperty abbreviatedIRI="hes:Cause"/>
         <Class abbreviatedIRI="hes:Risk"/>
@@ -7610,6 +7662,10 @@
     <ObjectPropertyRange>
         <ObjectProperty IRI="#HasDevelopmentCompromise"/>
         <Class abbreviatedIRI="hes:CompromisedDuringDevelopment"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#RetrievesDocument"/>
+        <Class IRI="#RetrievedDocument"/>
     </ObjectPropertyRange>
     <DLSafeRule>
         <Annotation>
@@ -8160,6 +8216,55 @@
                 <ObjectProperty abbreviatedIRI="hes:IsThreatenedBy"/>
                 <Variable abbreviatedIRI=":S"/>
                 <Variable abbreviatedIRI=":A"/>
+            </ObjectPropertyAtom>
+        </Head>
+    </DLSafeRule>
+    <DLSafeRule>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="swrla:isRuleEnabled"/>
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+            <Literal>If an AI system retrieves a document containing a crafted prompt, the system is potentially threatened by indirect prompt injection.</Literal>
+        </Annotation>
+        <Annotation>
+            <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+            <Literal>RAG Indirect Prompt Injection</Literal>
+        </Annotation>
+        <Body>
+            <ClassAtom>
+                <Class abbreviatedIRI="hes:System"/>
+                <Variable abbreviatedIRI=":S"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="#RetrievesDocument"/>
+                <Variable abbreviatedIRI=":S"/>
+                <Variable abbreviatedIRI=":D"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class IRI="#RetrievedDocument"/>
+                <Variable abbreviatedIRI=":D"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty abbreviatedIRI="hes:Contains"/>
+                <Variable abbreviatedIRI=":D"/>
+                <Variable abbreviatedIRI=":P"/>
+            </ObjectPropertyAtom>
+            <ClassAtom>
+                <Class abbreviatedIRI="hes:CraftedPrompts"/>
+                <Variable abbreviatedIRI=":P"/>
+            </ClassAtom>
+            <ClassAtom>
+                <Class abbreviatedIRI="hes:AMLA0013"/>
+                <Variable abbreviatedIRI=":T"/>
+            </ClassAtom>
+        </Body>
+        <Head>
+            <ObjectPropertyAtom>
+                <ObjectProperty abbreviatedIRI="hes:IsThreatenedBy"/>
+                <Variable abbreviatedIRI=":S"/>
+                <Variable abbreviatedIRI=":T"/>
             </ObjectPropertyAtom>
         </Head>
     </DLSafeRule>
