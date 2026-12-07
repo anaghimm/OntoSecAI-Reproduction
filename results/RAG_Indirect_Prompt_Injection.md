@@ -95,3 +95,20 @@ The experiment demonstrates the expected behavior for two controlled cases. It d
 - The rule identifies a potential threat, not a confirmed successful attack.
 - Broader evaluation is needed across multiple RAG scenarios.
 - The new rule has not yet been independently isolated from every other rule that might produce the same conclusion.
+
+## 8. Mitigation Extension and SPARQL Verification
+
+A new mitigation, RAG.M0001 (Retrieved Content Trust Boundary Enforcement), was introduced and linked to AML.A0013 using IsMitigatedBy.
+
+A SPARQL query was executed to retrieve the mitigations associated with Prompt Injection.
+
+Results:
+- Original mitigations retrieved: 5
+- New RAG-specific mitigation retrieved: 1
+- Total results: 6/6
+
+The query successfully retrieved all six mitigation individuals, confirming that the extended mitigation knowledge is accessible through SPARQL.
+
+This verifies knowledge retrieval, not the practical effectiveness of the proposed mitigation.
+
+Evidence: evidence/RAG_Mitigation_SPARQL.png

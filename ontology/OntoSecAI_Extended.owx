@@ -1855,6 +1855,9 @@
         <NamedIndividual IRI="#InjectedPrompt"/>
     </Declaration>
     <Declaration>
+        <NamedIndividual IRI="#RAG.M0001"/>
+    </Declaration>
+    <Declaration>
         <NamedIndividual IRI="#RAGAssistant"/>
     </Declaration>
     <Declaration>
@@ -4416,6 +4419,10 @@
         <NamedIndividual abbreviatedIRI="hes:Plugins"/>
     </ClassAssertion>
     <ClassAssertion>
+        <Class abbreviatedIRI="hes:Mitigations"/>
+        <NamedIndividual abbreviatedIRI="hes:ProcessingPlatforms"/>
+    </ClassAssertion>
+    <ClassAssertion>
         <Class abbreviatedIRI="hes:Platform"/>
         <NamedIndividual abbreviatedIRI="hes:ProcessingPlatforms"/>
     </ClassAssertion>
@@ -4678,6 +4685,10 @@
     <ClassAssertion>
         <Class abbreviatedIRI="hes:CraftedPrompts"/>
         <NamedIndividual IRI="#InjectedPrompt"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="hes:Mitigations"/>
+        <NamedIndividual IRI="#RAG.M0001"/>
     </ClassAssertion>
     <ClassAssertion>
         <Class abbreviatedIRI="hes:System"/>
@@ -5476,6 +5487,11 @@
         <ObjectProperty abbreviatedIRI="hes:IsMitigatedBy"/>
         <NamedIndividual abbreviatedIRI="hes:AML.A0013"/>
         <NamedIndividual abbreviatedIRI="hes:OWASP.M0022"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty abbreviatedIRI="hes:IsMitigatedBy"/>
+        <NamedIndividual abbreviatedIRI="hes:AML.A0013"/>
+        <NamedIndividual IRI="#RAG.M0001"/>
     </ObjectPropertyAssertion>
     <ObjectPropertyAssertion>
         <ObjectProperty abbreviatedIRI="hes:Violates"/>
@@ -12058,6 +12074,16 @@ Software Weaknesses</Literal>
         <IRI>http://www.semanticweb.org/ubaid/ontologies/2023/5/HES#UserInteraction(UI)</IRI>
         <Literal>- None (N):  (No user interaction) 
  - Required (R): (User interaction required)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="hes:Description"/>
+        <IRI>#RAG.M0001</IRI>
+        <Literal>Treat retrieved documents as untrusted data. Prevent instructions embedded in retrieved content from overriding trusted system instructions or directly authorizing sensitive actions.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="hes:Name"/>
+        <IRI>#RAG.M0001</IRI>
+        <Literal>Retrieved Content Trust Boundary Enforcement</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="hes:Description"/>
