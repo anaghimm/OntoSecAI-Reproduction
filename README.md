@@ -150,6 +150,107 @@ This project is an independent reproducibility study based on the original resea
 The original ontology, SWRL rules, and assessment notebooks are credited to their respective authors. Any modifications, experiments, and reproducibility findings are documented separately.
 
 
+---
+
+## Interactive AI Security Monitoring Dashboard
+
+This project extends the reproduced OntoSecAI framework with a
+lightweight Python monitoring prototype and an interactive Streamlit
+dashboard.
+
+### Features
+
+- Simulation of AI security events through a graphical interface
+- Identification of potential indirect prompt-injection scenarios
+- RDF-based retrieval of security mitigation recommendations
+- Interactive event history and alert inspection
+- Ontology-backed mitigation names and descriptions
+- Automated functional tests
+
+### Technologies
+
+- Python 3
+- RDFLib 7.6.0
+- Streamlit 1.68.0
+- OWL/RDF ontology
+- Protégé and SWRL for ontology reasoning experiments
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/anaghimm/OntoSecAI-Reproduction.git
+cd OntoSecAI-Reproduction
+```
+
+Install the monitoring dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Run the Dashboard
+
+Start the application:
+
+```bash
+python -m streamlit run monitoring/dashboard.py
+```
+
+Open http://localhost:8501 in your browser.
+
+### How to Use
+
+1. Click "Run Monitoring" to analyze the predefined simulated events.
+2. Examine the security events and their detection status.
+3. Select a flagged event to inspect its threat identifier.
+4. Review the mitigation recommendations retrieved from the ontology.
+5. Use "Simulate a New Security Event" to create additional test scenarios.
+6. Run monitoring again to analyze the newly created events.
+
+### Automated Tests
+
+Run:
+
+```bash
+python monitoring/test_monitor.py
+```
+
+The four implemented tests validate:
+
+- Potential threat identification for a flagged retrieved document
+- Handling of an unflagged document
+- Retrieval of six Prompt Injection mitigations
+- Filtering of unrelated event types
+
+Observed result: 4/4 tests passed.
+
+### Research Contributions
+
+The extended OntoSecAI framework includes:
+
+1. A corrected Supply Chain Poisoning SWRL rule.
+2. An ontology extension for RAG indirect prompt injection.
+3. A new mitigation: RAG.M0001 — Retrieved Content Trust Boundary Enforcement.
+4. Corrections to risk classification and CVSS rounding calculations.
+5. A lightweight Python monitoring prototype with a graphical interface.
+
+### Limitations
+
+The monitoring prototype uses simulated events and a supplied
+crafted-prompt detection flag. It does not inspect real document
+contents or perform automatic malicious-text classification.
+
+Python-based monitoring is separate from the SWRL reasoning
+experiments conducted in Protégé.
+
+Mitigation recommendations are retrieved from the ontology but
+are not automatically applied.
+
+The prototype demonstrates functional feasibility rather than
+production-ready intrusion detection.
+
 
 ## AI Assistance Disclosure
 

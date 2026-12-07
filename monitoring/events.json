@@ -1,0 +1,17 @@
+
+[
+  {
+    "event_id": "E001",
+    "event_type": "document_retrieved",
+    "system": "RAGAssistant",
+    "document": "ExternalDocument",
+    "crafted_prompt_detected": true
+  },
+  {
+    "event_id": "E002",
+    "event_type": "document_retrieved",
+    "system": "UnrelatedAssistant",
+    "document": "BenignDocument",
+    "crafted_prompt_detected": false
+  }
+]
